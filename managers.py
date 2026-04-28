@@ -275,7 +275,15 @@ class WindowManager:
 
     def create_window(self):
         """Crea la ventana de OpenCV."""
-        cv2.namedWindow(self._window_name)
+        try:
+            cv2.namedWindow(self._window_name)
+        except cv2.error as exc:
+            raise RuntimeError(
+                'OpenCV no tiene soporte GUI en esta instalación. '
+                'Instale un paquete de OpenCV con GUI (por ejemplo, ' 
+                '`pip install --upgrade --force-reinstall opencv-python`) ' 
+                'o use un entorno con soporte de ventana nativo.'
+            ) from exc
         self._is_window_created = True
 
     def show(self, frame):

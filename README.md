@@ -21,9 +21,16 @@ cameo/
 ## Requisitos
 
 - Python 3.8+
-- OpenCV (`opencv-python`)
+- OpenCV (`opencv-python`) con soporte GUI
 - NumPy
 - SciPy
+
+Si OpenCV da error en `cv2.namedWindow`, reinstala con:
+
+```bash
+pip uninstall opencv-python opencv-python-headless opencv-contrib-python opencv-contrib-python-headless
+pip install opencv-python
+```
 
 Instala las dependencias con:
 
